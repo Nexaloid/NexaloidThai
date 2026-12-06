@@ -1,0 +1,44 @@
+{
+  "schema": "nexaloid.manifests.v1",
+  "language": {
+    "tag": "th",
+    "fold": "nfc",
+    "case_fold": false,
+    "profile": "compiled th",
+    "gold": {
+      "dev": "data/languages/th/gold/dev.jsonl",
+      "test": "data/languages/th/gold/test.jsonl"
+    }
+  },
+  "repositories": {
+    "core": {
+      "path": "../Nexaloid",
+      "env": "NEXALOID_CORE_DIR",
+      "compat": ">=2.0,<3",
+      "tools": [
+        "tools/build_language_pack.py",
+        "tools/check_language_pack_quality.py"
+      ]
+    },
+    "data_factory": {
+      "path": "../NexaloidData",
+      "env": "NEXALOID_DATA_DIR",
+      "tools": [
+        "tools/fetch_language_corpus.py",
+        "tools/extract_language_text.py",
+        "tools/ud_conllu_to_gold.py",
+        "tools/build_lexicon_from_frequencies.py",
+        "tools/corpus_report.py"
+      ]
+    }
+  },
+  "release": {
+    "pack": "releases/pack-th",
+    "version": "0.1.0",
+    "l1_f1": 0.839,
+    "l1_threshold": 0.6,
+    "l2_f1": 0.788,
+    "l2_threshold": 0.93,
+    "status": "L1"
+  }
+}

@@ -1,0 +1,15 @@
+# Corpus bytes: tracked provenance, not payload
+data/languages/th/raw/
+data/languages/th/clean/
+
+# Generated pack artifacts: rebuildable, SHA recorded in releases/pack-th/manifest.json
+releases/pack-th/lexicon.nxdict
+releases/pack-th/pack.json
+releases/*.zip
+releases/.staging-*
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.work/
+build/

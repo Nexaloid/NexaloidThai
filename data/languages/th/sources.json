@@ -1,0 +1,215 @@
+{
+  "tag": "th",
+  "version": "0.1.0",
+  "sources": [
+    {
+      "id": "wikipedia-th",
+      "url": "https://dumps.wikimedia.org/thwiki/latest/thwiki-latest-pages-articles.xml.bz2",
+      "path": "raw/wikipedia/thwiki-pages-articles.xml.bz2",
+      "license": "cc-by-sa-4.0",
+      "license_url": "https://dumps.wikimedia.org/thwiki/latest/",
+      "verdict": "ship",
+      "role": "encyclopedic prose; main lexicon source",
+      "notes": "Wikimedia dump of Thai Wikipedia; attribution + share-alike required",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 516736582,
+      "sha256": "ad46771f6697209f6eb340d7ba331b16728b241fecdfe7675125a20279c2fc13"
+    },
+    {
+      "id": "wikisource-th",
+      "url": "https://dumps.wikimedia.org/thwikisource/latest/thwikisource-latest-pages-articles.xml.bz2",
+      "path": "raw/wikisource/thwikisource-pages-articles.xml.bz2",
+      "license": "cc-by-sa-4.0",
+      "license_url": "https://dumps.wikimedia.org/thwikisource/latest/",
+      "verdict": "ship",
+      "role": "Thai books, documents and public-domain texts",
+      "notes": "21.5 MB compressed; the best text-per-byte source at this link speed",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 22535639,
+      "sha256": "d1f219217e860f94e9c24193a63bc7835ce4d6ad5681d4a723267059a149db98"
+    },
+    {
+      "id": "tatoeba-th",
+      "url": "https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/mono/th.txt.gz",
+      "path": "raw/tatoeba/th.txt.gz",
+      "license": "cc-by-2.0-fr",
+      "license_url": "https://tatoeba.org/en/terms_of_use",
+      "verdict": "ship",
+      "role": "short sentences; frequency and collocation evidence",
+      "notes": "34k tokens only; too small to stand alone",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 96990,
+      "sha256": "1adbbc51ba22192b3344bced92b0c4d2679770948bd463ecf2f8da630baf7026"
+    },
+    {
+      "id": "pythainlp-words-th",
+      "url": "https://api.github.com/repos/PyThaiNLP/pythainlp/contents/pythainlp/corpus/words_th.txt?ref=dev",
+      "path": "raw/pythainlp/words_th.txt",
+      "license": "cc0-1.0",
+      "license_url": "https://github.com/PyThaiNLP/pythainlp/blob/dev/pythainlp/corpus/corpus_license.md",
+      "verdict": "ship",
+      "role": "curated Thai word list (CC0), the dictionary floor",
+      "notes": "1.5 MB; created by PyThaiNLP and dedicated to the public domain",
+      "status": "downloaded",
+      "headers": [
+        "Accept: application/vnd.github.raw"
+      ],
+      "retrieved": "2026-12-06",
+      "bytes": 1520294,
+      "sha256": "12bf4d04e8d59a8b235eb9e7ac59b18e5f4d56320f25e75e9c9f8f565543b481"
+    },
+    {
+      "id": "pythainlp-tnc-freq",
+      "url": "https://api.github.com/repos/PyThaiNLP/pythainlp/contents/pythainlp/corpus/tnc_freq.txt?ref=dev",
+      "path": "raw/pythainlp/tnc_freq.txt",
+      "license": "cc0-1.0",
+      "license_url": "https://github.com/PyThaiNLP/pythainlp/blob/dev/pythainlp/corpus/corpus_license.md",
+      "verdict": "ship",
+      "role": "word frequencies from the Thai National Corpus (CC0 as published by PyThaiNLP)",
+      "notes": "used to score the lexicon instead of assigning every word the same weight",
+      "status": "downloaded",
+      "headers": [
+        "Accept: application/vnd.github.raw"
+      ],
+      "retrieved": "2026-12-06",
+      "bytes": 1598448,
+      "sha256": "554984d62e8735e2705bb30b06096d5710d0c9011e340ab717134e10d6dd0dda"
+    },
+    {
+      "id": "pythainlp-ttc-freq",
+      "url": "https://api.github.com/repos/PyThaiNLP/pythainlp/contents/pythainlp/corpus/ttc_freq.txt?ref=dev",
+      "path": "raw/pythainlp/ttc_freq.txt",
+      "license": "cc0-1.0",
+      "license_url": "https://github.com/PyThaiNLP/pythainlp/blob/dev/pythainlp/corpus/corpus_license.md",
+      "verdict": "ship",
+      "role": "word frequencies from the Thai Textbook Corpus (CC0 as published by PyThaiNLP)",
+      "notes": "secondary frequency evidence for textbook-style prose",
+      "status": "downloaded",
+      "headers": [
+        "Accept: application/vnd.github.raw"
+      ],
+      "retrieved": "2026-12-06",
+      "bytes": 433565,
+      "sha256": "add82083660baa939f2103f1dfde74f6de90ce48e7fb94965d55fc785121dc89"
+    },
+    {
+      "id": "pythainlp-oscar-freq",
+      "url": "https://github.com/PyThaiNLP/pythainlp-corpus/releases/download/oscar_icu-v1.0/oscar_word_freq.csv",
+      "path": "raw/pythainlp/oscar_word_freq.csv",
+      "license": "cc0-1.0",
+      "license_url": "https://github.com/PyThaiNLP/pythainlp-corpus/",
+      "verdict": "ship",
+      "role": "Thai word frequencies from OSCAR (ICU tokenisation), CC0",
+      "notes": "release asset; reachable only through the local proxy",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 99753380,
+      "sha256": "c01b75362b781a0f902454cbbdeada06840d30b9977db1761554b023769b7864"
+    },
+    {
+      "id": "pythainlp-thai-dict",
+      "url": "https://github.com/PyThaiNLP/pythainlp-corpus/releases/download/thai_dict-v1.0/thai_dictionary.csv",
+      "path": "raw/pythainlp/thai_dictionary.csv",
+      "license": "cc-by-sa-4.0",
+      "license_url": "https://github.com/PyThaiNLP/pythainlp-corpus/",
+      "verdict": "ship",
+      "role": "Thai dictionary compiled from Thai Wiktionary",
+      "notes": "release asset; attribution + share-alike",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 4766757,
+      "sha256": "07ac1cb64327cfd97459a7bfa0055f0ffe7d06b3daefbf15a83fdb512fea3488"
+    },
+    {
+      "id": "tatoeba-thai-full",
+      "url": "https://downloads.tatoeba.org/exports/per_language/tha/tha_sentences.tsv.bz2",
+      "path": "raw/tatoeba/tha_sentences.tsv.bz2",
+      "license": "cc-by-2.0-fr",
+      "license_url": "https://tatoeba.org/en/terms_of_use",
+      "verdict": "ship",
+      "role": "all Thai sentences exported by Tatoeba",
+      "notes": "larger than the OPUS mono extract",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 72294,
+      "sha256": "364ae97ffacd1cca0ce199dc52bbe7f578fbd6aabe5ea5972c5035f07946999f"
+    },
+    {
+      "id": "ud-thai-pud",
+      "url": "https://api.github.com/repos/UniversalDependencies/UD_Thai-PUD/contents/th_pud-ud-test.conllu?ref=master",
+      "path": "raw/ud_thai_pud/th_pud-ud-test.conllu",
+      "license": "cc-by-sa-3.0",
+      "license_url": "https://github.com/UniversalDependencies/UD_Thai-PUD",
+      "verdict": "ship",
+      "role": "1000 human-annotated sentences with word boundaries and UPOS",
+      "notes": "raw.githubusercontent.com is blocked here; the contents API with the raw media type is reachable and supports ranges",
+      "status": "downloaded",
+      "headers": [
+        "Accept: application/vnd.github.raw"
+      ],
+      "retrieved": "2026-12-06",
+      "bytes": 2943402,
+      "sha256": "0eeeaf5cf4352df2fe0b7f114e29d5ab5c1f54476faf64e99313de14d588a31b"
+    },
+    {
+      "id": "ted2020-th",
+      "url": "https://object.pouta.csc.fi/OPUS-TED2020/v1/mono/th.txt.gz",
+      "path": "raw/ted2020/th.txt.gz",
+      "license": "cc-by-nc-nd-4.0",
+      "license_url": "https://opus.nlpl.eu/TED2020.php",
+      "verdict": "eval",
+      "role": "spoken-style sentences for internal evaluation",
+      "notes": "non-commercial + no-derivatives: no shipped lexicon entry may come from it",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 7899468,
+      "sha256": "031b79b3c60fb279a09d31546c88c4a7dd07209823378916a8ac8bddfe43e736"
+    },
+    {
+      "id": "opensubtitles-th",
+      "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/mono/th.txt.gz",
+      "path": "raw/opensubtitles/th.txt.gz",
+      "license": "unknown",
+      "license_url": "https://opus.nlpl.eu/OpenSubtitles.php",
+      "verdict": "eval",
+      "role": "conversational sentences for internal evaluation",
+      "notes": "OPUS records no clear redistribution license; evaluation only",
+      "status": "downloaded",
+      "retrieved": "2026-12-06",
+      "bytes": 140139092,
+      "sha256": "8b8713a99d82956d96f27318b9898560cd714d053959424623d2199f06f22f35"
+    },
+    {
+      "id": "cc-aligned-th",
+      "url": "https://object.pouta.csc.fi/OPUS-CCAligned/v1/mono/th.txt.gz",
+      "path": "raw/ccaligned/th.txt.gz",
+      "license": "unknown",
+      "license_url": "https://opus.nlpl.eu/CCAligned.php",
+      "verdict": "excluded",
+      "role": "web-crawled parallel corpus",
+      "notes": "565 MB, but per-document licenses vary and are not carried by OPUS; not worth the legal risk",
+      "status": "planned"
+    },
+    {
+      "id": "lst20",
+      "url": "https://d.nstda.or.th/dataset/lst20-corpus",
+      "path": "raw/lst20",
+      "license": "non-commercial-research-only",
+      "license_url": "https://d.nstda.or.th/dataset/lst20-corpus",
+      "verdict": "excluded",
+      "role": "Thai NLP corpus with segmentation, POS and NER",
+      "notes": "terms allow non-commercial/research use and forbid redistribution; incompatible with a shipped lexicon",
+      "status": "planned"
+    }
+  ],
+  "gold_sha256": "93a23166b64463a9612fdf64788810514f3898d9e362e4d3f9297c8033a43786",
+  "gold_dev_sha256": "2702fc0c9f91f1b889ee1bda0a91c0908dead773116e5c5bcb67de49f26c05c5",
+  "gold_split": {
+    "dev_sentences": 200,
+    "test_sentences": 800,
+    "source": "ud-thai-pud"
+  }
+}

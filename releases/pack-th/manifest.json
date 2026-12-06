@@ -1,0 +1,38 @@
+{
+  "schema": "nexaloid.language_pack.manifest.v1",
+  "tag": "th",
+  "version": "0.1.0",
+  "pack": {
+    "tag": "th",
+    "version": "0.1.0",
+    "dict": "lexicon.nxdict",
+    "dict_sha256": "76cd9b8e3d011d9bfa6ce4c6ae0dd4c73abc6dd9621a59dfd0a9aae5061a95a3"
+  },
+  "lexicon": {
+    "path": "data/languages/th/derived/th_lexicon.tsv",
+    "entries": 156456,
+    "sha256": "cbee06290ae50523e1731d4e3d75aff9eeb1b4082d6e9e0faa5a11c712226f5f",
+    "scoring": {
+      "base": 5.0,
+      "freq_weight": 2.0,
+      "length_weight": 14.0,
+      "cap": 400.0
+    }
+  },
+  "gold": {
+    "dev": {
+      "path": "data/languages/th/gold/dev.jsonl",
+      "sha256": "2702fc0c9f91f1b889ee1bda0a91c0908dead773116e5c5bcb67de49f26c05c5"
+    },
+    "test": {
+      "path": "data/languages/th/gold/test.jsonl",
+      "sha256": "93a23166b64463a9612fdf64788810514f3898d9e362e4d3f9297c8033a43786"
+    }
+  },
+  "licenses": [
+    "Wikimedia (Wikipedia/Wikisource): CC BY-SA 4.0, attribution + share-alike",
+    "Tatoeba: CC BY 2.0 FR, attribution",
+    "UD_Thai-PUD: CC BY-SA 3.0",
+    "PyThaiNLP words/frequencies: CC0-1.0"
+  ]
+}

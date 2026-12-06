@@ -1,0 +1,33 @@
+{
+  "schema": "nexaloid.domain.config.v1",
+  "name": "nexaloid-thai",
+  "domain": "thai",
+  "output_dir": "releases",
+  "compat": {
+    "core": ">=2.0,<3",
+    "plugin_abi": 4,
+    "dict_format": "nxdict4"
+  },
+  "language": {
+    "tag": "th",
+    "fold": "nfc",
+    "case_fold": false,
+    "gold_dir": "data/languages/th/gold",
+    "sources": "data/languages/th/sources.json",
+    "min_l1_f1": 0.6,
+    "min_l2_f1": 0.93
+  },
+  "dict": {
+    "path": "data/languages/th/derived/th_lexicon.tsv",
+    "build": ["python", "tools/build_pack.py"],
+    "gate": ["python", "tools/check_release.py", "--l1"]
+  },
+  "pack": {
+    "path": "releases/pack-th",
+    "tag": "th",
+    "version": "0.1.0"
+  },
+  "licenses": "Wikimedia: CC BY-SA 4.0\nTatoeba: CC BY 2.0 FR\nUD_Thai-PUD: CC BY-SA 3.0\nPyThaiNLP word/frequency lists: CC0-1.0\nTED2020 / OpenSubtitles: evaluation only, never shipped\n",
+  "core_dir": "../Nexaloid",
+  "data_dir": "../NexaloidData"
+}
