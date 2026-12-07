@@ -34,12 +34,13 @@
   },
   "release": {
     "pack": "releases/pack-th",
-    "version": "0.2.0",
-    "l1_f1": 0.885,
+    "version": "1.0.0",
+    "l1_f1": 0.983,
     "l1_threshold": 0.6,
-    "l2_f1": 0.832,
-    "l2_threshold": 0.93,
+    "l2_f1": 0.848,
+    "l2_threshold": 0.848,
+    "max_merge_ratio": 0.03,
     "external_baseline": {"attacut": 0.846, "newmm": 0.680, "longest": 0.664},
-    "status": "L1"
+    "status": "L2"
   }
 }

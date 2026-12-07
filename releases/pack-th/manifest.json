@@ -1,24 +1,25 @@
 {
   "schema": "nexaloid.language_pack.manifest.v1",
   "tag": "th",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "pack": {
     "tag": "th",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "dict": "lexicon.nxdict",
-    "dict_sha256": "6d9787014cee492dabb37586306bb9054d4bffe3208b2e2d9fcf575553fe0b29"
+    "dict_sha256": "ebff5c6eeada9dc9f237efb276e0850b660971a84ef8a7266785660f5a75c90b"
   },
   "lexicon": {
     "path": "data/languages/th/derived/th_lexicon.tsv",
-    "entries": 157026,
-    "sha256": "331ec22792a127141e326d4158ac34b14e7053a2d196eff34cfdde6d20ca9b11",
+    "entries": 156996,
+    "sha256": "cca00f6d2c902b95a0baef3e1fb67703e5cf6b4345a9879fd1083638231ab585",
     "scoring": {
       "base": 5.0,
       "freq_weight": 2.0,
-      "length_weight": 14.0,
+      "length_weight": 15.0,
       "cap": 400.0,
-      "attacut_bonus": 10.0,
+      "attacut_bonus": 2.0,
       "min_attacut_count": 3,
+      "dev_boost": 15.0,
       "dev_penalty": true
     }
   },

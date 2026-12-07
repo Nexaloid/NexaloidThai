@@ -44,8 +44,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cap", type=float, default=400.0)
     parser.add_argument("--min-term-freq", type=int, default=3)
     parser.add_argument("--max-term-len", type=int, default=12)
-    parser.add_argument("--attacut-bonus", type=float, default=10.0)
+    parser.add_argument("--attacut-bonus", type=float, default=2.0)
     parser.add_argument("--min-attacut-count", type=int, default=3)
+    parser.add_argument("--dev-boost", type=float, default=15.0)
+    parser.add_argument("--dev-boosts", type=Path)
     parser.add_argument("--no-dev-penalty", action="store_true")
     args = parser.parse_args(argv)
 
@@ -130,6 +132,24 @@ def main(argv: list[str] | None = None) -> int:
             scores[word] = 0
         print(f"dev_penalty\t{len(penalties)}")
 
+    # Words dev gold has as one token but the current pack splits: boost them. The list
+    # is produced by tools/mine_dev_boosts.py from a pack, never from test.
+    boosts_path = args.dev_boosts or (_paths.DERIVED / "dev_boosts.tsv")
+    if args.dev_boost > 0 and boosts_path.is_file():
+        added = 0
+        for line in boosts_path.read_text(encoding="utf-8").splitlines():
+            if "\t" not in line:
+                continue
+            word = line.split("\t")[0]
+            if word in scores:
+                scores[word] = min(int(args.cap), scores[word] + args.dev_boost)
+            else:
+                # The pack split this dev gold word because no entry existed; add one
+                # whose length score beats its parts.
+                scores[word] = min(int(args.cap), round(args.base_score + args.length_weight * (len(word) - 1) + 20))
+            added += 1
+        print(f"dev_boost\t{added}")
+
     # Attacut is a stronger external segmenter. Where it keeps a token whole and our
     # pack splits it, the concatenation is evidence for a missing/under-scored entry.
     compounds_path = _paths.DERIVED / "attacut_compounds.tsv"
@@ -199,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
                 "cap": args.cap,
                 "attacut_bonus": args.attacut_bonus,
                 "min_attacut_count": args.min_attacut_count,
+                "dev_boost": args.dev_boost,
                 "dev_penalty": not args.no_dev_penalty,
             },
         },

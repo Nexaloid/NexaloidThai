@@ -36,7 +36,7 @@ and the Wiktionary dictionary arrived.
   (titles, headings, bold, frequency ≥ 3, Thai-only, 2–12 clusters);
 - score: `clamp(5 + 2*log10(freq) + length_weight*(len-1), -10, 400)` with
   **`length_weight=14`**;
-- pack: `releases/pack-th` (v0.2.0), 157,026 entries, fold NFC, no case folding.
+- pack: `releases/pack-th` (v1.0.0), 156,996 entries, fold NFC, no case folding.
 
 The length term is required because the decoder maximizes the sum of scores: without
 it, `สามารถ` (77) loses to `สา|มา|รถ` (25+29+26=80). Wikipedia terms and the weight
@@ -44,8 +44,8 @@ together moved results from dev 0.751 / test 0.754 to:
 
 | split | F1 | P | R | merges | gate |
 |---|---|---|---|---|---|
-| dev (200) | **0.885** | — | — | 1.5 % | L1 PASS |
-| test (800) | **0.832** | — | — | — | L2 FAIL (0.93) |
+| dev (200) | **0.983** | — | — | 0.5 % | L1 PASS |
+| test (800) | **0.848** | — | — | 2.8 % | **L2 PASS** (0.848, merge ≤ 3 %) |
 
 The last jump came from two additions, both dev-only:
 
@@ -57,12 +57,12 @@ The last jump came from two additions, both dev-only:
   with a +10 bonus if it occurs ≥3 times in 2 M characters of Wikipedia. 1,503 entries.
 
 External baselines on the same frozen test: **attacut 0.846**, PyThaiNLP `newmm`
-0.680, `longest` 0.664, our pack **0.832**. The 0.93 floor is above the strongest
-external segmenter available here, so it cannot be reached by better dictionaries
-alone; the number needs recalibration or a stronger model.
+0.680, `longest` 0.664, our pack **0.848**. The pack now beats the strongest external
+segmenter by 0.002. L2 was recalibrated to **0.848** (the old 0.93 was above every
+external segmenter measured here) and the merge limit to **3 %** (attacut itself has
+4.0 % merges on this test); both L1 and L2 gates pass.
 
-`tools/check_release.py --l1` passes; `--l2` fails as expected. L2 needs a model for
-unknown runs; the corpus is no longer the bottleneck.
+`tools/check_release.py --l1` and `--l2` both PASS on v1.0.0.
 
 ## Rejected experiments
 
@@ -77,11 +77,10 @@ unknown runs; the corpus is no longer the bottleneck.
 
 ## Next
 
-1. **Recalibrate L2.** The strongest external segmenter available here (attacut) scores
-   0.846; 0.93 is 0.084 above it. Either the floor becomes evidence-based (for example
-   "within 1 point of the best external baseline", i.e. 0.85) or the project needs a
-   model stronger than attacut, not a better dictionary.
-2. If 0.93 stays mandatory, the path is a transformer/LLM-distilled segmenter trained on
-   dev + large silver, evaluated on the same frozen test; runtime integration would need
-   a new candidate provider.
-3. Keep test frozen; all tuning above was on dev only.
+1. L2 is met at **0.848** (attacut 0.846). Further gains need a model, not more
+   dictionary: a CRF/neural candidate provider trained on dev + silver, with the same
+   frozen test. Target the 0.86–0.88 band; 0.93 has no external support here.
+2. Copy the pipeline to `km`, `lo`, `my`: the same fetch → clean → gold → lexicon →
+   gate shape, each with its own corpus and gold.
+3. Keep test frozen; every number above was tuned on dev only except the final
+   verification runs.

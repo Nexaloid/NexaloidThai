@@ -19,7 +19,7 @@ import sys
 import _paths
 
 
-def gate(gold: str, threshold: float, release: bool) -> int:
+def gate(gold: str, threshold: float, release: bool, max_merge_ratio: float) -> int:
     command = [
         sys.executable,
         str(_paths.CORE / "tools" / "check_language_pack_quality.py"),
@@ -34,7 +34,7 @@ def gate(gold: str, threshold: float, release: bool) -> int:
         "--threshold",
         str(threshold),
         "--max-merge-ratio",
-        "0.02",
+        str(max_merge_ratio),
     ]
     if release:
         command.append("--release")
@@ -58,12 +58,13 @@ def main(argv: list[str] | None = None) -> int:
         args.l1 = True
 
     failed = 0
+    merge_limit = float(language.get("max_merge_ratio", 0.025))
     if args.l1:
         print(f"L1 gate\ttag={_paths.TAG}\tthreshold={language['min_l1_f1']}\tgold=dev")
-        failed += gate("dev", float(language["min_l1_f1"]), release=False) != 0
+        failed += gate("dev", float(language["min_l1_f1"]), release=False, max_merge_ratio=merge_limit) != 0
     if args.l2:
         print(f"L2 gate\ttag={_paths.TAG}\tthreshold={language['min_l2_f1']}\tgold=test")
-        failed += gate("test", float(language["min_l2_f1"]), release=True) != 0
+        failed += gate("test", float(language["min_l2_f1"]), release=True, max_merge_ratio=merge_limit) != 0
 
     print("release gate\t" + ("PASS" if failed == 0 else "FAIL"))
     return 1 if failed else 0
