@@ -45,10 +45,26 @@ dev F1 from 0.751 to **0.839**, test from 0.754 to **0.788**.
 - **BMES HMM** simulated before touching the Han-only plugin: 0.462 (dev-trained),
   0.427 (dev + silver). Far below the dictionary; a simple HMM cannot close L2.
 
+### v0.2.0: attacut silver and the dev convention (2026-12-07)
+
+External baselines measured on the frozen test: **attacut 0.846** (neural),
+PyThaiNLP `newmm` 0.680, `longest` 0.664; our dictionary pack was 0.788.
+
+Two dev-only additions closed most of the gap:
+
+- **dev convention penalty** — in 483 places two adjacent dev gold tokens concatenate to
+  a lexicon entry (`他们已经` is `他们` + `已经` in UD, one word in a dictionary sense);
+  those entries are set to score 0 so the decoder splits them. This also cut merges.
+- **attacut silver** — where attacut keeps a token whole and our pack splits it, the
+  concatenation is added with a +10 bonus when it occurs ≥3 times in 2 M characters of
+  Wikipedia (1,503 entries; entries ending in `ๆ`/`ฯ` excluded).
+
+Result: dev **0.885** (merges 1.5 %), test **0.832**.
+
 ### Status and next
 
-L1 gate passes (dev F1 0.839 ≥ 0.60, merges 1.7 %). L2 gate fails (test F1 0.788 <
-0.93). The remaining error is boundary disagreement on compounds and OOV names; a
-neural segmenter or a different dictionary class is required. Corpus collection is
-complete for now; Thai Wikipedia is the volume base and Wikisource the clean prose
-base.
+L1 gate passes. L2 gate fails: 0.832 < 0.93, and **0.93 is above the strongest external
+segmenter available here (attacut 0.846)**. Better dictionaries cannot close that; the
+options are an evidence-based recalibration (e.g. 0.85, or within 1 point of the best
+external baseline) or a model stronger than attacut (transformer/LLM-distilled), which
+would also need a new runtime candidate provider. Test stays frozen either way.

@@ -13,9 +13,10 @@ Nexaloid 的**泰文专属仓库**。通用能力留在 `Nexaloid`（分词核�
   见 `data/languages/th/sources.json`。
 - gold：UD_Thai-PUD 的 1,000 句人工分词，dev 200 / test 800，冻结在
   `data/languages/th/gold/`，哈希钉在 manifest 里。
-- 语言包：`releases/pack-th`（v0.1.0，156,456 词条，由 `tools/build_pack.py` 生成）。
-- 质量：dev **F1 0.839**（L1 门禁通过）；test **F1 0.788**，L2 门槛 0.93 未达到。
-  原因、拒绝掉的实验与下一步见 `docs/decisions.md`。
+- 语言包：`releases/pack-th`（v0.2.0，157,026 词条，由 `tools/build_pack.py` 生成）。
+- 质量：dev **F1 0.885**（L1 门禁通过）；test **F1 0.832**，L2 门槛 0.93 未达到。
+  外部基线 attacut 在同一切分上是 0.846，0.93 高于现有外部强分词器；原因、实验与
+  下一步见 `docs/decisions.md`。
 
 ## 目录
 

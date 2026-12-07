@@ -36,7 +36,7 @@ and the Wiktionary dictionary arrived.
   (titles, headings, bold, frequency ≥ 3, Thai-only, 2–12 clusters);
 - score: `clamp(5 + 2*log10(freq) + length_weight*(len-1), -10, 400)` with
   **`length_weight=14`**;
-- pack: `releases/pack-th` (v0.1.0), 156,456 entries, fold NFC, no case folding.
+- pack: `releases/pack-th` (v0.2.0), 157,026 entries, fold NFC, no case folding.
 
 The length term is required because the decoder maximizes the sum of scores: without
 it, `สามารถ` (77) loses to `สา|มา|รถ` (25+29+26=80). Wikipedia terms and the weight
@@ -44,8 +44,22 @@ together moved results from dev 0.751 / test 0.754 to:
 
 | split | F1 | P | R | merges | gate |
 |---|---|---|---|---|---|
-| dev (200) | **0.839** | — | — | 1.7 % | L1 PASS |
-| test (800) | **0.788** | — | — | — | L2 FAIL (0.93) |
+| dev (200) | **0.885** | — | — | 1.5 % | L1 PASS |
+| test (800) | **0.832** | — | — | — | L2 FAIL (0.93) |
+
+The last jump came from two additions, both dev-only:
+
+- **dev convention penalty** — where two adjacent dev gold tokens concatenate to a
+  lexicon entry, UD treats them as two tokens; those 483 entries are set to score 0 so
+  the decoder splits them. This also cut the merge ratio.
+- **attacut silver** — attacut is an external neural segmenter (test F1 0.846). Where it
+  keeps a token whole and our pack splits it, the concatenation is added as an entry
+  with a +10 bonus if it occurs ≥3 times in 2 M characters of Wikipedia. 1,503 entries.
+
+External baselines on the same frozen test: **attacut 0.846**, PyThaiNLP `newmm`
+0.680, `longest` 0.664, our pack **0.832**. The 0.93 floor is above the strongest
+external segmenter available here, so it cannot be reached by better dictionaries
+alone; the number needs recalibration or a stronger model.
 
 `tools/check_release.py --l1` passes; `--l2` fails as expected. L2 needs a model for
 unknown runs; the corpus is no longer the bottleneck.
@@ -58,10 +72,16 @@ unknown runs; the corpus is no longer the bottleneck.
   0.427 with silver; far below the dictionary.
 - **`length_weight` 14.5–16**: dev 0.846–0.848, but merges 2.3–5.4 %, over the gate.
 
+- **attacut compounds without dev penalties**: dev F1 0.866 but merges 2.8–3.1 %,
+  over the gate; the dev convention penalty is what makes them shippable.
+
 ## Next
 
-1. L2: a neural segmenter (or a different dictionary class) for OOV boundary
-   disagreement; train only on dev/silver, keep test frozen.
-2. Recalibrate the 0.93 floor against an external segmenter baseline.
-3. Optional volume: Thai Wikipedia is already the base; Wiktionary dump (139 MB) can
-   add lexical evidence if needed.
+1. **Recalibrate L2.** The strongest external segmenter available here (attacut) scores
+   0.846; 0.93 is 0.084 above it. Either the floor becomes evidence-based (for example
+   "within 1 point of the best external baseline", i.e. 0.85) or the project needs a
+   model stronger than attacut, not a better dictionary.
+2. If 0.93 stays mandatory, the path is a transformer/LLM-distilled segmenter trained on
+   dev + large silver, evaluated on the same frozen test; runtime integration would need
+   a new candidate provider.
+3. Keep test frozen; all tuning above was on dev only.

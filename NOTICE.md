@@ -27,6 +27,12 @@ notice above.
 | `cc-aligned-th` | unknown | per-document licenses not carried by OPUS |
 | `lst20` | non-commercial, no redistribution | terms forbid redistribution |
 
+## Tooling used to build the lexicon (not redistributed)
+
+`attacut` (MIT) segmented 2 M characters of the Wikipedia corpus offline. Its output is
+used only as evidence for missing or under-scored compounds; the model itself is not
+shipped, and every added entry is a Wikipedia phrase (CC BY-SA 4.0).
+
 ## Unused / rejected for the lexicon
 
 `pythainlp-oscar-freq` (CC0) was downloaded and measured: adding its 17.8k

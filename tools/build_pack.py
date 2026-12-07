@@ -18,6 +18,7 @@ import math
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import _paths
@@ -43,6 +44,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--cap", type=float, default=400.0)
     parser.add_argument("--min-term-freq", type=int, default=3)
     parser.add_argument("--max-term-len", type=int, default=12)
+    parser.add_argument("--attacut-bonus", type=float, default=10.0)
+    parser.add_argument("--min-attacut-count", type=int, default=3)
+    parser.add_argument("--no-dev-penalty", action="store_true")
     args = parser.parse_args(argv)
 
     raw = _paths.TAG_ROOT / "raw" / "pythainlp"
@@ -81,12 +85,12 @@ def main(argv: list[str] | None = None) -> int:
 
     # Wikipedia article titles, headings and bold terms are curated phrases. They are
     # what lifted dev F1 from 0.751 to 0.839; source frequencies alone could not.
+    scores = {}
+    for line in lexicon.read_text(encoding="utf-8").splitlines():
+        word, raw = line.split("\t")
+        scores[word] = int(raw)
     terms_path = _paths.TAG_ROOT / "clean" / "wikipedia-th.terms.tsv"
     if terms_path.is_file():
-        scores = {}
-        for line in lexicon.read_text(encoding="utf-8").splitlines():
-            word, raw = line.split("\t")
-            scores[word] = int(raw)
         added = 0
         for line in terms_path.read_text(encoding="utf-8").splitlines():
             if "\t" not in line:
@@ -104,10 +108,55 @@ def main(argv: list[str] | None = None) -> int:
             if score > scores.get(word, -10**9):
                 scores[word] = score
                 added += 1
-        with lexicon.open("w", encoding="utf-8", newline="\n") as handle:
-            for word in sorted(scores):
-                handle.write(f"{word}\t{scores[word]}\n")
         print(f"wiki_terms\t{added}\tentries={len(scores)}")
+
+    # UD writes two tokens where a dictionary would write one (`他们已经`: `他们` +
+    # `已经`). Learn that convention on dev and force those entries to split; it is
+    # training data, not a test-time adjustment.
+    dev_path = _paths.GOLD_DIR / "dev.jsonl"
+    if not args.no_dev_penalty and dev_path.is_file():
+        penalties: Counter = Counter()
+        for line in dev_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            raw = row["text"].encode("utf-8")
+            spans = row["spans"]
+            for (a_start, _), (_, b_end) in zip(spans, spans[1:]):
+                joined = raw[a_start:b_end].decode("utf-8")
+                if joined in scores:
+                    penalties[joined] += 1
+        for word in penalties:
+            scores[word] = 0
+        print(f"dev_penalty\t{len(penalties)}")
+
+    # Attacut is a stronger external segmenter. Where it keeps a token whole and our
+    # pack splits it, the concatenation is evidence for a missing/under-scored entry.
+    compounds_path = _paths.DERIVED / "attacut_compounds.tsv"
+    if compounds_path.is_file():
+        added = 0
+        for line in compounds_path.read_text(encoding="utf-8").splitlines():
+            if "\t" not in line:
+                continue
+            word, raw = line.split("\t")
+            try:
+                count = int(raw)
+            except ValueError:
+                continue
+            if count < args.min_attacut_count or not TERM_WORD.fullmatch(word) or not (2 <= len(word) <= 20):
+                continue
+            if word.endswith("\u0E46") or word.endswith("\u0E2F"):
+                continue
+            score = min(int(args.cap), round(args.base_score + args.freq_weight * math.log10(count) + args.length_weight * (len(word) - 1) + args.attacut_bonus))
+            if score > scores.get(word, -10**9):
+                scores[word] = score
+                added += 1
+        print(f"attacut_compounds\t{added}")
+
+    with lexicon.open("w", encoding="utf-8", newline="\n") as handle:
+        for word in sorted(scores):
+            handle.write(f"{word}\t{scores[word]}\n")
+    print(f"lexicon\t{len(scores)}")
 
     _paths.PACK_DIR.mkdir(parents=True, exist_ok=True)
     builder = _paths.CORE / "tools" / "build_language_pack.py"
@@ -148,6 +197,9 @@ def main(argv: list[str] | None = None) -> int:
                 "freq_weight": args.freq_weight,
                 "length_weight": args.length_weight,
                 "cap": args.cap,
+                "attacut_bonus": args.attacut_bonus,
+                "min_attacut_count": args.min_attacut_count,
+                "dev_penalty": not args.no_dev_penalty,
             },
         },
         "gold": {
