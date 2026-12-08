@@ -1,72 +1,94 @@
 # NexaloidThai
 
-Nexaloid 的**泰文专属仓库**。通用能力留在 `Nexaloid`（分词核心、C ABI、语言绑定）和
-`NexaloidData`（通用数据工厂工具）；本仓库只放泰文专属的语料来源、清洗文本、gold、
-词表、语言包与发布门禁。
+The **Thai repository** of the Nexaloid tokenizer family. General capability stays in
+`Nexaloid` (segmentation core, C ABI, language bindings) and `NexaloidData` (generic
+data-factory tools); this repository holds only what is Thai-specific: corpus
+provenance, cleaned text, frozen gold, the lexicon, the language pack and the release
+gate.
 
-依赖方向是单向的：本仓库依赖通用仓库，通用仓库不依赖本仓库。
+The dependency direction is one-way: this repository depends on the generic ones, never
+the reverse.
 
-## 状态
+**English** · [中文](README.zh-CN.md) · [ไทย](README.th.md)
 
-- 语料：泰文维基百科（325 M 泰文字符）+ 维基文库（17.6 M）+ Tatoeba + UD_Thai-PUD +
-  PyThaiNLP CC0 词表/词频，可 ship 合计 **343 M 泰文字符**；全部来源带许可与 sha256，
-  见 `data/languages/th/sources.json`。
-- gold：UD_Thai-PUD 的 1,000 句人工分词，dev 200 / test 800，冻结在
-  `data/languages/th/gold/`，哈希钉在 manifest 里。
-- 语言包：`releases/pack-th`（v1.0.0，156,996 词条，由 `tools/build_pack.py` 生成）。
-- 质量：dev **F1 0.983**、test **F1 0.848**，**L1 与 L2 门禁均通过**。同一切分上
-  外部基线 attacut 为 0.846、PyThaiNLP newmm 0.680；L2 门槛按外部基线重标定为
-  0.848、合并率上限 3%。方法与实验见 `docs/decisions.md`。
+## Status
 
-## 目录
+- **Corpus**: Thai Wikipedia (325 M Thai characters) + Wikisource (17.6 M) + Tatoeba +
+  UD_Thai-PUD + PyThaiNLP CC0 word and frequency lists — **343 M shippable Thai
+  characters** in total. Every source carries its licence and SHA-256 in
+  `data/languages/th/sources.json`.
+- **Gold**: the 1,000 hand-segmented sentences of UD_Thai-PUD, split dev 200 / test 800,
+  frozen in `data/languages/th/gold/` and pinned by hash in the release manifest.
+- **Pack**: `releases/pack-th` (v1.0.0, 156,996 entries, built by
+  `tools/build_pack.py`).
+- **Quality**: dev **F1 0.983**, test **F1 0.848**; **L1 and L2 gates both pass**. On
+  the same split the external baselines are attacut 0.846 and PyThaiNLP newmm 0.680;
+  the L2 floor was recalibrated to the external baseline (0.848) with a 3 % merge
+  limit. Method and rejected experiments: `docs/decisions.md`.
+
+## Layout
 
 ```text
 data/languages/th/
-  sources.json        来源、许可、verdict、sha256、字节数、用途
-  raw/                原始下载（gitignore）
-  clean/              清洗文本与 terms（gitignore）
-  gold/               dev.jsonl / test.jsonl（冻结，跟踪）
-  derived/            词表、候选词、语言包构建输入
-releases/pack-th/     语言包产物与发布 manifest（二进制 gitignore）
-tools/                泰文专属工具（薄封装通用工具）
-manifests/            依赖版本与发布矩阵
-docs/                 决策与状态记录
+  sources.json        source, licence, verdict, sha256, bytes, role
+  raw/                original downloads (gitignored)
+  clean/              cleaned text and term lists (gitignored)
+  gold/               dev.jsonl / test.jsonl (frozen, tracked)
+  derived/            lexicon and pack build inputs
+releases/pack-th/     pack artifacts and release manifest (binaries gitignored)
+tools/                Thai tools (thin wrappers over the generic ones)
+manifests/            dependency versions and the release matrix
+docs/                 decisions and status
 ```
 
-## 依赖
+## Dependencies
 
-| 依赖 | 用途 | 默认位置 | 覆盖变量 |
+| dependency | used for | default | override |
 |---|---|---|---|
-| `Nexaloid` | 分词核心、Python 绑定、语言包构建器 | `../Nexaloid` | `NEXALOID_CORE_DIR` |
-| `NexaloidData` | 通用抓取/清洗/词表/gold 工具 | `../NexaloidData` | `NEXALOID_DATA_DIR` |
+| `Nexaloid` | core, Python binding, pack builder, quality gate | `../Nexaloid` | `NEXALOID_CORE_DIR` |
+| `NexaloidData` | generic fetch / clean / lexicon / gold tools | `../NexaloidData` | `NEXALOID_DATA_DIR` |
 
-`tools/_paths.py` 负责解析路径，并把 `NEXALOID_LANG_DATA_ROOT` 指向本仓库的
-`data/languages`，通用工具因此不需要知道仓库名。
+`tools/_paths.py` resolves both and points `NEXALOID_LANG_DATA_ROOT` at this
+repository's `data/languages`, so the generic tools never need to know a repository
+name.
 
-## 构建与验证
+## Build and verify
 
 ```powershell
-cd F:\Code\03_OpenCode\Nexaloid\NexaloidThai
+cd NexaloidThai
 
-# 1. 抓取（本机代理默认关闭；有代理时设置 NEXALOID_PROXY）
+# 1. fetch (set NEXALOID_PROXY when a local proxy is required)
 $env:NEXALOID_PROXY = "http://127.0.0.1:7890"
 python tools/fetch_corpus.py --tag th --source all
 
-# 2. 清洗与 gold
+# 2. clean and rebuild gold
 python tools/extract_corpus.py --tag th --source all
 python tools/convert_gold.py --tag th
 
-# 3. 词表与语言包
-python tools/build_pack.py --version 0.1.0
+# 3. lexicon and pack
+python tools/build_pack.py --version 1.0.0
 
-# 4. 发布门禁（L1 必须过；L2 用 --require-l2）
+# 4. release gates (L1 must pass; L2 is the external-baseline floor)
 python tools/check_release.py --l1
 python tools/check_release.py --l2
 ```
 
-## 许可
+## Benchmark
 
-本仓库代码为 Apache-2.0。语料与词表按来源各自许可分发，逐条记录在
-`sources.json` 与 `NOTICE.md`：Wikimedia 内容 CC BY-SA 4.0、Tatoeba CC BY 2.0 FR、
-UD_Thai-PUD CC BY-SA 3.0、PyThaiNLP 词表/词频 CC0-1.0。评测专用来源（TED2020、
-OpenSubtitles）不进入任何发布词表或发布测试集。
+`NexaloidBench` scores this pack against PyThaiNLP `newmm` / `longest`, attacut and the
+rule baselines on the same frozen gold:
+
+| tokenizer | family | F1 | chars/s |
+|---|---|---|---|
+| `nexaloid+pack` (this pack) | dictionary | **0.8480** | 542,761 |
+| `attacut` | neural | 0.8465 | 9,903 |
+| `pythainlp-newmm` | dictionary | 0.6798 | 506,487 |
+| `pythainlp-longest` | dictionary | 0.6639 | 93,352 |
+| `uax29` | rule | 0.0532 | 100,244 |
+
+## Licence
+
+Code: Apache-2.0. Corpus and lexicon are distributed under their sources' licences,
+recorded per entry in `sources.json` and `NOTICE.md`: Wikimedia CC BY-SA 4.0, Tatoeba
+CC BY 2.0 FR, UD_Thai-PUD CC BY-SA 3.0, PyThaiNLP lists CC0-1.0. Evaluation-only
+sources (TED2020, OpenSubtitles) never enter a released lexicon or test set.
