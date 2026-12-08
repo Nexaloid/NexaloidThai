@@ -21,6 +21,25 @@ Nexaloid 分词家族的**泰文专属仓库**。通用能力留在 `Nexaloid`�
   外部基线为 attacut 0.846、PyThaiNLP newmm 0.680；L2 门槛按外部基线重标定为 0.848，
   合并率上限 3%。方法与已否决实验见 `docs/decisions.md`。
 
+## 获取语言包
+
+发布的语言包是 GitHub release，不是包管理器里的包：
+
+```powershell
+gh release download v1.0.0 --repo Nexaloid/NexaloidThai --pattern "*.zip" --dir pack-th
+Expand-Archive pack-th/nexaloid-pack-th-1.0.0.zip -DestinationPath pack-th/1.0.0
+```
+
+```python
+from nexaloid import Tokenizer
+
+tokenizer = Tokenizer(language="th")
+tokenizer.load_language_pack("pack-th/1.0.0")
+```
+
+`https://github.com/Nexaloid/NexaloidThai/releases/latest/download/nexaloid-pack-th-1.0.0.zip`
+永远指向最新语言包。不带包也能分词，但在冻结金标上是 0.0566 而不是 0.8480 的边界 F1；Python 绑定遇到这种情况会警告一次。
+
 ## 目录
 
 ```text

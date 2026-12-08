@@ -26,6 +26,26 @@ the reverse.
   the L2 floor was recalibrated to the external baseline (0.848) with a 3 % merge
   limit. Method and rejected experiments: `docs/decisions.md`.
 
+## Get the pack
+
+The released pack is a GitHub release, not a package:
+
+```powershell
+gh release download v1.0.0 --repo Nexaloid/NexaloidThai --pattern "*.zip" --dir pack-th
+Expand-Archive pack-th/nexaloid-pack-th-1.0.0.zip -DestinationPath pack-th/1.0.0
+```
+
+```python
+from nexaloid import Tokenizer
+
+tokenizer = Tokenizer(language="th")
+tokenizer.load_language_pack("pack-th/1.0.0")
+```
+
+`https://github.com/Nexaloid/NexaloidThai/releases/latest/download/nexaloid-pack-th-1.0.0.zip`
+always resolves to the newest pack. Without it the profile still tokenizes, but at 0.0566 boundary
+F1 instead of 0.8480 on the frozen gold; the Python binding warns once when that happens.
+
 ## Layout
 
 ```text
